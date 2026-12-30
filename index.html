@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Бухта слов · me_shy</title>
+  <meta name="description" content="Бухта слов — словесная головоломка для Android. Попробуйте собрать слово здесь и скачайте игру в RuStore. 5 000 уровней на русском и английском языках.">
+  <meta name="theme-color" content="#070e33">
+  <meta property="og:title" content="Бухта слов · me_shy">
+  <meta property="og:description" content="Соединяй буквы и зажигай луны над бухтой. Попробуй головоломку прямо на сайте.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/moon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff" href="assets/title.woff" crossorigin>
+  <link rel="stylesheet" href="harbor.css">
+  <script defer src="harbor.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+   <linearGradient id="sun" x1="0" y1="0" x2="0.6" y2="1">
+     <stop stop-color="#ffffef"/><stop offset=".6" stop-color="#ffdf92"/><stop offset="1" stop-color="#ffb361"/>
+   </linearGradient>
+   <symbol id="moon" viewBox="0 0 100 100">
+     <path d="M61 9A43 43 0 1 0 93 69A37 37 0 0 1 61 9Z" fill="url(#sun)"/>
+     <path d="M71 20Q73 35 86 37Q73 38 71 53Q69 39 56 37Q70 34 71 20ZM89 8Q90 15 96 16Q90 17 89 24Q88 17 82 16Q88 15 89 8Z" fill="#fff2c8"/>
+   </symbol>
+   <symbol id="spark" viewBox="0 0 20 24"><path d="M10 0Q11 11 20 12Q11 13 10 24Q9 13 0 12Q9 11 10 0" fill="currentColor"/></symbol>
+   <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="4"/><path d="m3.5 6 7.2 5.8a2.2 2.2 0 0 0 2.6 0L20.5 6"/></symbol>
+   <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></symbol>
+   <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .5 6M4 4v6h6"/></symbol>
+   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v3a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-3"/></symbol>
+   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ </defs>
+</svg>
+<div class="page">
+  <div class="land" aria-hidden="true"></div><div class="sky" aria-hidden="true"></div>
+  <header>
+    <div class="brand" aria-label="me_shy"><svg aria-hidden="true"><use href="#moon"/></svg>me_shy</div>
+    <nav>
+      <button class="link" data-dialog="support"><svg class="line" aria-hidden="true"><use href="#mail"/></svg><span data-en="Support">Поддержка</span></button>
+      <div class="langs" role="group" aria-label="Язык / Language">
+        <button lang="ru" data-locale="ru" aria-pressed="true">RU</button>
+        <button lang="en" data-locale="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><svg aria-hidden="true"><use href="#spark"/></svg><span data-en="Word puzzle">Словесная головоломка</span></div>
+      <h1 data-en="Word Harbor">Бухта слов</h1>
+      <p data-en="Trace a path through the letters to make words. Find every word in a level to light up three moons over the harbor.">Соединяй буквы и составляй слова. Найди все слова на уровне, чтобы зажечь три луны над бухтой.</p>
+      <div class="actions">
+        <a class="install" href="https://www.rustore.ru/catalog/app/com.meshy.wordharbor" target="_blank" rel="noopener noreferrer"><svg class="line" aria-hidden="true"><use href="#down"/></svg><span data-en="Get it on RuStore">Скачать в RuStore</span></a>
+        <button class="how" data-dialog="guide"><svg class="line" aria-hidden="true"><use href="#book"/></svg><span data-en="How to play">Как играть</span></button>
+      </div>
+      <ul class="facts">
+        <li data-en="5,000 levels">5 000 уровней</li><li data-en="2 languages">2 языка</li><li data-en="Free">Бесплатно</li>
+      </ul>
+    </section>
+    <section class="demo" aria-label="Пробная головоломка / Puzzle preview">
+      <div class="wheel">
+        <div class="halo"></div>
+        <svg class="tracks" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="147" stroke-width="14" stroke="#829bff" opacity=".18"/>
+          <circle cx="200" cy="200" r="147" stroke-width="3" stroke="#dfeaff" opacity=".6"/>
+          <circle cx="200" cy="200" r="176" stroke-width="1.2" stroke="#eff7ff" opacity=".42" stroke-dasharray="1 9"/>
+          <path class="shine"/><path class="thread"/>
+        </svg>
+        <svg class="crescent" aria-hidden="true"><use href="#moon"/></svg>
+        <div class="stones"></div>
+      </div>
+      <div class="feedback">
+        <div class="word" aria-hidden="true"></div>
+        <button class="reset" aria-label="Сбросить слово"><svg class="line" aria-hidden="true"><use href="#reset"/></svg></button>
+      </div>
+      <div class="message" role="status" aria-live="polite"></div>
+      <button class="next" hidden>Следующее слово →</button>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 me_shy</span><div>Android 8.0+<span class="age">0+</span></div>
+  </footer>
+</div>
+<dialog id="guide" aria-labelledby="how-title">
+  <button class="close" aria-label="Закрыть / Close"><svg class="line" aria-hidden="true"><use href="#close"/></svg></button>
+  <svg class="mark" aria-hidden="true"><use href="#moon"/></svg>
+  <h2 id="how-title" data-en="How to play">Как играть</h2>
+  <p data-en="Try the circle on this page. Drag through the letters or tap them in order. Use all five to make one word.">Попробуй круг на сайте. Проведи по буквам или нажимай их по очереди. Собери одно слово из всех пяти букв.</p>
+  <p data-en="In the game, find three words to unlock the next level. Find them all to earn three moons. Extra words earn coins.">В игре найди три слова, чтобы открыть следующий уровень. За все слова на поле получишь три луны, а за бонусные слова — монеты.</p>
+  <p data-en="Stuck in the game? Tap an empty square to get a hint.">Если застрянешь в игре, нажми на пустую клетку, чтобы открыть подсказку.</p>
+  <button class="install dismiss" data-en="Try it">Попробовать</button>
+</dialog>
+<dialog id="support" aria-labelledby="support-title">
+  <button class="close" aria-label="Закрыть / Close"><svg class="line" aria-hidden="true"><use href="#close"/></svg></button>
+  <svg class="mark" aria-hidden="true"><use href="#moon"/></svg>
+  <h2 id="support-title" data-en="Game support">Поддержка игры</h2>
+  <p data-en="Having trouble with Word Harbor? Tell us what happened, your phone model and the level you were playing.">Что-то не получается в «Бухте слов»? Напиши, что случилось, на каком уровне и на какой модели телефона.</p>
+  <a class="email" href="mailto:teddymartini@proton.me?subject=Word%20Harbor">teddymartini@proton.me</a>
+  <button class="install copy" data-en="Copy email address">Скопировать адрес</button>
+  <small class="copied" role="status"></small>
+</dialog>
+</body>
+</html>
